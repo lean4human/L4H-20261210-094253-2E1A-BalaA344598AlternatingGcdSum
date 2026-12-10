@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first allowed index is n = 1, where n − 1 is zero and both intervals contain summands. The implication places no equality obligation at n = 0.",
+      "clause": "positive-index",
+      "conclusion": "For every index admitted by that predicate, the totient-weighted term equals the alternating gcd sum in the integers.",
+      "definitions": "The binder n is the sequence index. Each sum binds its own natural index k over an interval with both endpoints included.",
+      "dependencies": "The numerical domain and order are Lean’s natural numbers and their usual order. The source bound is supplied by OEIS OFFSET.",
+      "hypotheses": "The only restriction on n is positivity, encoded as 1 ≤ n. Each denominator k is positive because it lies in the left interval starting at 1.",
+      "nonvacuity": "The index n = 1 satisfies the premise, and every larger natural index also satisfies it. The definition of the premise creates no additional restriction.",
+      "quantifiers": "The sequence starts at the first index 1 in OFFSET 1,2, and Bala states the equality for its term a(n). Lean quantifies universally over natural n with 1 ≤ n.",
+      "scope_and_credit": "Seiichi Manyama contributed A344598 with initial index 1. Peter Bala’s FORMULA entry gives the assertion for terms of that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the only index is k = 1, with quotients 1 and 0 and totient 1. At k = n the upper quotient is 1 and the lower quotient is 0.",
+      "clause": "sequence-definition",
+      "conclusion": "The natural-number sum evaluates the OEIS NAME expression. Its final integer cast preserves this value in the registered equality.",
+      "definitions": "Nat.totient k is Euler’s totient. Natural division gives the floors of n/k and (n−1)/k, and each quotient is squared before the difference is weighted.",
+      "dependencies": "The left formula uses the NAME definition and Mathlib’s Nat.totient, natural arithmetic and Finset.Icc. Positivity ensures truncated subtractions give the ordinary differences.",
+      "hypotheses": "At these indices n − 1 is nonnegative and k is positive. Monotonicity of division by k and of squaring on naturals gives the order of the two squares.",
+      "nonvacuity": "The index k = 1 occurs for each eligible n, and both quotients at that index are defined. The first term is 1.",
+      "quantifiers": "For each n with 1 ≤ n, the sequence term sums over every integer k from 1 through n, represented by Finset.Icc 1 n.",
+      "scope_and_credit": "The NAME definition and AUTHOR credit identify Seiichi Manyama’s sequence. The definition fixes the left side of Bala’s assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the sign is negative and at k = 2n it is positive. For n = 1 the right side is −gcd(1,4) + gcd(2,4) = 1, matching the left side.",
+      "clause": "alternating-equality",
+      "conclusion": "The left sequence term, cast from ℕ to ℤ as a whole, equals the signed integer sum with gcd arguments k and 4n, exactly in the conjectured direction.",
+      "definitions": "The term (-1 : ℤ) ^ k gives the alternating integer sign, and Nat.gcd k (4 * n) gives the natural gcd cast to integers for multiplication.",
+      "dependencies": "The target uses Mathlib’s intervals and gcd with integer signs and casts. TrureTuring’s bala_conjecture uses the same two sums through a and altGcdSum.",
+      "hypotheses": "Only 1 ≤ n is assumed. The domain makes 2n positive and determines the sum bounds directly, with no parity condition on n.",
+      "nonvacuity": "For n = 1 the right interval contains both 1 and 2, so the alternating equality already has a concrete admissible instance with opposite signs.",
+      "quantifiers": "For every positive natural n the right-hand sum takes all k from 1 through 2n. The interval includes its even upper endpoint 2n.",
+      "scope_and_credit": "Peter Bala proposed the alternating-gcd equality on 1 January 2024. The fixed TrureTuring theorem covers the full positive-index equality. Weber’s two divisor-sum formulas have their own credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c61b181ffdc8bfe53ff16867bc4ac71e8c663d9a97dee37804804ca9d743236a",
+  "repository": "lean4human/L4H-20261210-094253-2E1A-BalaA344598AlternatingGcdSum",
+  "reviewer_operation": "site-review-QSPKhvX0SKOsJFA5Lo2TdMubVJWIQPBuxGPTNIFkDSU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete archived OEIS entry supplies the NAME definition at line 131, the initial index in OFFSET at line 184, and Bala’s entire conjecture in FORMULA at line 238. The three clauses cover the positive domain, defining expression, and equality with the integer alternating sum. Lines 234 and 236 give other formulas and lines 240–244 record Weber’s divisor-sum formulas. The reference to A344372 is a cross-reference. The entry states one conjecture and supplies its AUTHOR credit separately at line 354.",
+  "source_digest": "5902286bd9aa8a7ec707310c97eb1e901688942b545b55a9b94140c9fd2826c3",
+  "target_id": "proposition"
+}
