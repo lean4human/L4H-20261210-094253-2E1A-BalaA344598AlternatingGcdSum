@@ -24,6 +24,30 @@
           "value": "这条恒等式把欧拉函数加权的取整商平方差之和表示为交错最大公约数和，其中最大公约数的第二个参数为 $4n$。"
         }
       },
+      "review": {
+        "boundary_cases": "The first index is 1. At that index the left side is 1 and the right side is −1 + 2 = 1. The left interval ensures all divisors in the quotients are positive.",
+        "correspondence": {
+          "conclusion": "The registered proposition asserts that the term a(n) equals the alternating gcd sum over k from 1 through 2n, with gcd arguments k and 4n.",
+          "correspondence": "Monotonicity ensures the difference of squared quotients is nonnegative. The left sum is cast to ℤ as a whole to match the right sum with sign (−1)^k.",
+          "definitions": "Finset.Icc supplies both inclusive ranges. Nat.totient and natural division give the totient and floors in the left sum. Nat.gcd and integer powers of −1 give the right sum.",
+          "hypotheses": "The sole assumption on n is positivity, implemented by a universally quantified natural n with 1 ≤ n.",
+          "reviewer": "site-review-QSPKhvX0SKOsJFA5Lo2TdMubVJWIQPBuxGPTNIFkDSU",
+          "scope": "The equality covers the full original conjecture over all positive indices. The two divisor-sum expressions in the same entry are credited separately to Daniel Weber.",
+          "source_statement": "OEIS A344598, FORMULA, gives Bala’s conjectured identity for a(n). The NAME and OFFSET fields fix the sequence term and start at index 1."
+        },
+        "dependencies": "The target depends on Mathlib arithmetic and finite sums. The separate proof candidate imports the fixed TrureTuring module and expands its two definitions to match the target.",
+        "domains": "The outer index and both summation indices are natural numbers. The sequence term is natural and the equality, signs, and right-hand sum are in the integers.",
+        "evidence": {
+          "audit_sha256": "1903c5fa8958f6db3ceebba8f50f58f091e841f855dc642f9f1793b3b7285229",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c61b181ffdc8bfe53ff16867bc4ac71e8c663d9a97dee37804804ca9d743236a"
+        },
+        "nonvacuity": "The premise 1 ≤ n has the concrete witness n = 1 and admits all larger indices. Each admitted n gives nonempty left and right intervals.",
+        "preparer": "site-publication-fd0920990cd35e656e5b786573668a4bcf0dd67e",
+        "reviewer": "site-review-QSPKhvX0SKOsJFA5Lo2TdMubVJWIQPBuxGPTNIFkDSU",
+        "source_sha256": "5902286bd9aa8a7ec707310c97eb1e901688942b545b55a9b94140c9fd2826c3",
+        "target_digest": "8c1d7fa7d0d15b69ddcac097beb06c0a26ae5648ced4025864b399a3e073651c"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "fd0920990cd35e656e5b786573668a4bcf0dd67e",
         "sha256": "5902286bd9aa8a7ec707310c97eb1e901688942b545b55a9b94140c9fd2826c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8c1d7fa7d0d15b69ddcac097beb06c0a26ae5648ced4025864b399a3e073651c"
     }
   }

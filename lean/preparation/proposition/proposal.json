@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The index $n$ is a positive integer.",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\sum_{k=1}^{n}\\varphi(k)\\left(\\left\\lfloor\\frac{n}{k}\\right\\rfloor^2-\\left\\lfloor\\frac{n-1}{k}\\right\\rfloor^2\\right).$$\n\nHere $\\varphi$ is Euler’s totient function and $\\lfloor x\\rfloor$ denotes the floor of $x$.",
+      "id": "sequence-definition",
+      "lean_fragment": "∑ k ∈ Finset.Icc 1 n,\n      Nat.totient k * ((n / k) ^ 2 - ((n - 1) / k) ^ 2) : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bala conjectured that the following equality holds in $\\mathbb{Z}$ for every positive integer $n$.\n\n$$a(n)=\\sum_{k=1}^{2n}(-1)^k\\gcd(k,4n).$$",
+      "id": "alternating-equality",
+      "lean_fragment": ": ℕ) : ℤ) =\n      ∑ k ∈ Finset.Icc 1 (2 * n), (-1 : ℤ) ^ k * Nat.gcd k (4 * n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fd0920990cd35e656e5b786573668a4bcf0dd67e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the identity for each positive index. It computes the totient sum in the natural numbers and compares it in the integers with the signed gcd sum.",
+      "credit": "Seiichi Manyama supplied OEIS A344598 on 24 May 2021. Peter Bala proposed the alternating gcd formula on 1 January 2024. The fixed TrureTuring declaration bala_conjecture supplies the formal proof.",
+      "motivation": "Bala’s formula connects the change in squared floor quotients weighted by Euler’s totient with an alternating sum of greatest common divisors.",
+      "statement": "For each positive integer $n$, define the OEIS A344598 term $a(n)$ by\n\n$$a(n)=\\sum_{k=1}^{n}\\varphi(k)\\left(\\left\\lfloor\\frac{n}{k}\\right\\rfloor^2-\\left\\lfloor\\frac{n-1}{k}\\right\\rfloor^2\\right).$$\n\nHere $\\varphi$ is Euler’s totient function and $\\lfloor x\\rfloor$ denotes the floor of $x$. Bala conjectured that the following equality holds in $\\mathbb{Z}$ for every positive integer $n$.\n\n$$a(n)=\\sum_{k=1}^{2n}(-1)^k\\gcd(k,4n).$$",
+      "title": "Bala’s alternating greatest common divisor sum conjecture for OEIS A344598"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个正整数下标陈述该恒等式。欧拉函数加权和在自然数中计算，再整体转入整数，与带符号的最大公约数和比较。",
+      "credit": "Seiichi Manyama 于 2021 年 5 月 24 日提交数列 A344598。Peter Bala 于 2024 年 1 月 1 日提出交错最大公约数公式。固定提交中的 TrureTuring 声明 bala_conjecture 给出形式化证明。",
+      "motivation": "巴拉的公式将欧拉函数加权的取整商平方差之和，与交错最大公约数和联系起来。",
+      "statement": "对每个正整数 $n$，将 OEIS A344598 的第 $n$ 项定义为\n\n$$a(n)=\\sum_{k=1}^{n}\\varphi(k)\\left(\\left\\lfloor\\frac{n}{k}\\right\\rfloor^2-\\left\\lfloor\\frac{n-1}{k}\\right\\rfloor^2\\right).$$\n\n其中 $\\varphi$ 是欧拉函数，$\\lfloor x\\rfloor$ 表示 $x$ 向下取整。巴拉猜想，对每个正整数 $n$，下式在 $\\mathbb{Z}$ 中成立。\n\n$$a(n)=\\sum_{k=1}^{2n}(-1)^k\\gcd(k,4n).$$",
+      "title": "巴拉关于 OEIS A344598 的交错最大公约数和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094253-2E1A-BalaA344598AlternatingGcdSum",
+  "review_scope": {
+    "boundary_cases": "The first index is 1. At that index the left side is 1 and the right side is −1 + 2 = 1. The left interval ensures all divisors in the quotients are positive.",
+    "correspondence": {
+      "conclusion": "The registered proposition asserts that the term a(n) equals the alternating gcd sum over k from 1 through 2n, with gcd arguments k and 4n.",
+      "correspondence": "Monotonicity ensures the difference of squared quotients is nonnegative. The left sum is cast to ℤ as a whole to match the right sum with sign (−1)^k.",
+      "definitions": "Finset.Icc supplies both inclusive ranges. Nat.totient and natural division give the totient and floors in the left sum. Nat.gcd and integer powers of −1 give the right sum.",
+      "hypotheses": "The sole assumption on n is positivity, implemented by a universally quantified natural n with 1 ≤ n.",
+      "reviewer": "site-review-QSPKhvX0SKOsJFA5Lo2TdMubVJWIQPBuxGPTNIFkDSU",
+      "scope": "The equality covers the full original conjecture over all positive indices. The two divisor-sum expressions in the same entry are credited separately to Daniel Weber.",
+      "source_statement": "OEIS A344598, FORMULA, gives Bala’s conjectured identity for a(n). The NAME and OFFSET fields fix the sequence term and start at index 1."
+    },
+    "dependencies": "The target depends on Mathlib arithmetic and finite sums. The separate proof candidate imports the fixed TrureTuring module and expands its two definitions to match the target.",
+    "domains": "The outer index and both summation indices are natural numbers. The sequence term is natural and the equality, signs, and right-hand sum are in the integers.",
+    "nonvacuity": "The premise 1 ≤ n has the concrete witness n = 1 and admits all larger indices. Each admitted n gives nonempty left and right intervals.",
+    "preparer": "site-publication-fd0920990cd35e656e5b786573668a4bcf0dd67e",
+    "reviewer": "site-review-QSPKhvX0SKOsJFA5Lo2TdMubVJWIQPBuxGPTNIFkDSU",
+    "source_sha256": "5902286bd9aa8a7ec707310c97eb1e901688942b545b55a9b94140c9fd2826c3",
+    "target_digest": "8c1d7fa7d0d15b69ddcac097beb06c0a26ae5648ced4025864b399a3e073651c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "A344598, FORMULA, the line beginning “Conjecture: a(n) = Sum_{k = 1..2*n}” and signed Peter Bala, 1 January 2024. NAME defines a(n), and OFFSET gives the first index as 1.",
+    "path": "README.md",
+    "prior_credit": "Seiichi Manyama contributed the sequence on 24 May 2021. Peter Bala posed the alternating sum identity on 1 January 2024. The fixed TrureTuring declaration D5.S3.Factorization.AlternatingGcdSumPillai.bala_conjecture proves the identity for every positive integer index.",
+    "revision": "fd0920990cd35e656e5b786573668a4bcf0dd67e",
+    "sha256": "5902286bd9aa8a7ec707310c97eb1e901688942b545b55a9b94140c9fd2826c3"
+  },
+  "source_digest": "5902286bd9aa8a7ec707310c97eb1e901688942b545b55a9b94140c9fd2826c3",
+  "sources": {
+    "README.md": {
+      "sha256": "5902286bd9aa8a7ec707310c97eb1e901688942b545b55a9b94140c9fd2826c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    ((∑ k ∈ Finset.Icc 1 n,\n      Nat.totient k * ((n / k) ^ 2 - ((n - 1) / k) ^ 2) : ℕ) : ℤ) =\n      ∑ k ∈ Finset.Icc 1 (2 * n), (-1 : ℤ) ^ k * Nat.gcd k (4 * n)\n",
+    "state": "preparing",
+    "target_digest": "8c1d7fa7d0d15b69ddcac097beb06c0a26ae5648ced4025864b399a3e073651c"
+  },
+  "target_id": "proposition"
+}
