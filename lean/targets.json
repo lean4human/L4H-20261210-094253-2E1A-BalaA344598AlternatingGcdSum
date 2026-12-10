@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094253-2E1A-BalaA344598AlternatingGcdSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, define the OEIS A344598 term $a(n)$ by\n\n$$a(n)=\\sum_{k=1}^{n}\\varphi(k)\\left(\\left\\lfloor\\frac{n}{k}\\right\\rfloor^2-\\left\\lfloor\\frac{n-1}{k}\\right\\rfloor^2\\right).$$\n\nHere $\\varphi$ is Euler’s totient function and $\\lfloor x\\rfloor$ denotes the floor of $x$. Bala conjectured that the following equality holds in $\\mathbb{Z}$ for every positive integer $n$.\n\n$$a(n)=\\sum_{k=1}^{2n}(-1)^k\\gcd(k,4n).$$",
+          "title": "Bala’s alternating greatest common divisor sum conjecture for OEIS A344598",
+          "value": "The identity expresses the totient-weighted change in squared floor quotients as an alternating sum of greatest common divisors with second argument $4n$."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，将 OEIS A344598 的第 $n$ 项定义为\n\n$$a(n)=\\sum_{k=1}^{n}\\varphi(k)\\left(\\left\\lfloor\\frac{n}{k}\\right\\rfloor^2-\\left\\lfloor\\frac{n-1}{k}\\right\\rfloor^2\\right).$$\n\n其中 $\\varphi$ 是欧拉函数，$\\lfloor x\\rfloor$ 表示 $x$ 向下取整。巴拉猜想，对每个正整数 $n$，下式在 $\\mathbb{Z}$ 中成立。\n\n$$a(n)=\\sum_{k=1}^{2n}(-1)^k\\gcd(k,4n).$$",
+          "title": "巴拉关于 OEIS A344598 的交错最大公约数和猜想",
+          "value": "这条恒等式把欧拉函数加权的取整商平方差之和表示为交错最大公约数和，其中最大公约数的第二个参数为 $4n$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "A344598, FORMULA, the line beginning “Conjecture: a(n) = Sum_{k = 1..2*n}” and signed Peter Bala, 1 January 2024. NAME defines a(n), and OFFSET gives the first index as 1.",
+        "path": "README.md",
+        "prior_credit": "Seiichi Manyama contributed the sequence on 24 May 2021. Peter Bala posed the alternating sum identity on 1 January 2024. The fixed TrureTuring declaration D5.S3.Factorization.AlternatingGcdSumPillai.bala_conjecture proves the identity for every positive integer index.",
+        "revision": "fd0920990cd35e656e5b786573668a4bcf0dd67e",
+        "sha256": "5902286bd9aa8a7ec707310c97eb1e901688942b545b55a9b94140c9fd2826c3"
+      },
+      "state": "preparing",
+      "target_digest": "8c1d7fa7d0d15b69ddcac097beb06c0a26ae5648ced4025864b399a3e073651c"
+    }
+  }
 }
